@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アウレリオン・ソル（AurelionSol）のビルド 2件 | ARAM Mayhem</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0e1116;color:#e6e9ee;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
+.wrap{max-width:980px;margin:0 auto;padding:16px 12px 48px}
+a{color:#6cb2f5}
+h1{font-size:21px;margin:4px 0 6px}
+h2{font-size:16px;margin:22px 0 10px;border-left:4px solid #2f81f7;padding-left:8px}
+.sub{color:#9aa4b0;font-size:12.5px;line-height:1.6;margin-bottom:14px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.stat{background:#151a21;border:1px solid #232b36;border-radius:10px;padding:10px 14px;min-width:120px}
+.stat .num{font-size:20px;font-weight:700}
+.stat .lbl{color:#9aa4b0;font-size:12px}
+.win{color:#4cc38a;font-weight:700}
+.lose{color:#f2555a;font-weight:700}
+.searchbar{position:sticky;top:0;background:#0e1116;padding:10px 0;z-index:5}
+.searchbar input{width:100%;padding:11px 14px;font-size:16px;border-radius:10px;border:1px solid #2a333f;background:#151a21;color:#e6e9ee}
+.searchbar .hint{color:#9aa4b0;font-size:12px;margin-top:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.filters button{background:#1a212b;color:#e6e9ee;border:1px solid #2a333f;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12.5px}
+.filters button.on{background:#2f81f7;border-color:#2f81f7;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.card{background:#151a21;border:1px solid #232b36;border-radius:10px;padding:10px 6px 8px;text-align:center;text-decoration:none;color:#e6e9ee;display:block}
+.card:hover{border-color:#2f81f7}
+.card img{width:64px;height:64px;border-radius:10px}
+.card .ja{font-weight:700;font-size:13px;margin-top:6px;line-height:1.3}
+.card .en{color:#9aa4b0;font-size:11px}
+.card .st{font-size:11.5px;margin-top:3px;color:#c9d1d9}
+.toprow{display:flex;gap:10px;flex-wrap:wrap}
+.topcard{display:flex;align-items:center;gap:9px;background:#151a21;border:1px solid #232b36;border-radius:10px;padding:8px 12px;text-decoration:none;color:#e6e9ee}
+.topcard img{width:40px;height:40px;border-radius:8px}
+.topcard .n{font-weight:700}
+.topcard .s{color:#9aa4b0;font-size:12px}
+.iconlist{display:flex;gap:8px;flex-wrap:wrap}
+.iconchip{display:flex;align-items:center;gap:6px;background:#151a21;border:1px solid #232b36;border-radius:999px;padding:4px 10px 4px 4px;font-size:12.5px}
+.iconchip img{width:28px;height:28px;border-radius:6px;background:#232b36}
+section.champ{background:#151a21;border:1px solid #232b36;border-radius:10px;margin:0 0 14px;overflow:hidden}
+.chead{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1a212b;border-bottom:1px solid #232b36;flex-wrap:wrap}
+.chead img{width:56px;height:56px;border-radius:8px}
+.chead .cname{font-size:18px;font-weight:700}
+.chead .cstat{color:#9aa4b0;font-size:12.5px}
+.match{padding:8px 12px 10px;border-bottom:1px solid #1d242e;background:#151a21}
+.match:last-child{border-bottom:none}
+section.champ .match{background:transparent}
+.mtext{color:#9aa4b0;font-size:12px;margin-bottom:5px;line-height:1.5;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.mtext .tag{color:#e6e9ee;font-weight:700}
+.mtext .kda{color:#e6e9ee;font-weight:600}
+.icons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.group{display:flex;gap:3px;align-items:center}
+.group + .group{border-left:1px solid #2a333f;padding-left:10px}
+img.ic-champ{width:28px;height:28px;border-radius:6px}
+img.ic-spell{width:22px;height:22px;border-radius:4px}
+img.ic-aug{width:36px;height:36px;border-radius:6px;background:#232b36}
+img.ic-item{width:36px;height:36px;border-radius:6px;background:#232b36}
+.empty{display:inline-block;width:36px;height:36px;border:1px dashed #3a4450;border-radius:6px;background:transparent}
+footer{color:#9aa4b0;font-size:12px;line-height:1.6;margin-top:18px}
+.count{color:#9aa4b0;font-size:12.5px;margin:6px 0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sub"><a href="../index.html">← チャンピオン一覧</a> ／ <a href="../matches.html">全試合リスト</a></div>
+<section class="champ"><div class="chead"><img src="../icons/champion-aurelionsol.webp" alt="AurelionSol"><span class="cname">アウレリオン・ソル</span><span class="cstat">AurelionSol</span><span class="cstat">2試合 ・ <span class="win">2勝</span><span class="lose">0敗</span> ・ 勝率 100.0%</span></div>
+<div class="match" data-search="aurelionsol アウレリオン・ソル xyeyey#2025 searing dawn erosion infernal conduit big brain zhonya&#x27;s hourglass rylai&#x27;s crystal scepter liandry&#x27;s torment void staff kaenic rookern blackfire torch flash mark victory" data-profile="Xyeyey#2025" data-result="Victory">
+<div class="mtext"><img class="ic-champ" src="../icons/champion-aurelionsol.webp" alt="AurelionSol" title="AurelionSol"> <span class="tag">Xyeyey#2025</span> #92 ・ <span class="win">勝利</span> ・ 37d ago ・ 19m55s ・ Lv18 ・ <span class="kda">11/13/37</span> ・ CS 23</div>
+<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><img class="ic-aug" src="../icons/augment-searing-dawn.webp" alt="Searing Dawn" title="Searing Dawn" loading="lazy"><img class="ic-aug" src="../icons/augment-erosion.webp" alt="Erosion" title="Erosion" loading="lazy"><img class="ic-aug" src="../icons/augment-infernal-conduit.webp" alt="Infernal Conduit" title="Infernal Conduit" loading="lazy"><img class="ic-aug" src="../icons/augment-big-brain.webp" alt="Big Brain" title="Big Brain" loading="lazy"></span><span class="group"><img class="ic-item" src="../icons/item-zhonyas-hourglass.webp" alt="Zhonya&#x27;s Hourglass" title="Zhonya&#x27;s Hourglass" loading="lazy"><img class="ic-item" src="../icons/item-rylais-crystal-scepter.webp" alt="Rylai&#x27;s Crystal Scepter" title="Rylai&#x27;s Crystal Scepter" loading="lazy"><img class="ic-item" src="../icons/item-liandrys-torment.webp" alt="Liandry&#x27;s Torment" title="Liandry&#x27;s Torment" loading="lazy"><img class="ic-item" src="../icons/item-void-staff.webp" alt="Void Staff" title="Void Staff" loading="lazy"><img class="ic-item" src="../icons/item-kaenic-rookern.webp" alt="Kaenic Rookern" title="Kaenic Rookern" loading="lazy"><img class="ic-item" src="../icons/item-blackfire-torch.webp" alt="Blackfire Torch" title="Blackfire Torch" loading="lazy"></span></div>
+</div>
+<div class="match" data-search="aurelionsol アウレリオン・ソル topwpv#jp1 stackosaurus rex recursion tear of the goddess rylai&#x27;s crystal scepter liandry&#x27;s torment amplifying tome - - flash mark victory" data-profile="topwpv#JP1" data-result="Victory">
+<div class="mtext"><img class="ic-champ" src="../icons/champion-aurelionsol.webp" alt="AurelionSol" title="AurelionSol"> <span class="tag">topwpv#JP1</span> #27 ・ <span class="win">勝利</span> ・ 51d ago ・ 8m48s ・ Lv10 ・ <span class="kda">6/3/9</span> ・ CS 37</div>
+<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><img class="ic-aug" src="../icons/augment-stackosaurus-rex.webp" alt="Stackosaurus Rex" title="Stackosaurus Rex" loading="lazy"><img class="ic-aug" src="../icons/augment-recursion.webp" alt="Recursion" title="Recursion" loading="lazy"></span><span class="group"><img class="ic-item" src="../icons/item-tear-of-the-goddess.webp" alt="Tear of the Goddess" title="Tear of the Goddess" loading="lazy"><img class="ic-item" src="../icons/item-rylais-crystal-scepter.webp" alt="Rylai&#x27;s Crystal Scepter" title="Rylai&#x27;s Crystal Scepter" loading="lazy"><img class="ic-item" src="../icons/item-liandrys-torment.webp" alt="Liandry&#x27;s Torment" title="Liandry&#x27;s Torment" loading="lazy"><img class="ic-item" src="../icons/item-amplifying-tome.webp" alt="Amplifying Tome" title="Amplifying Tome" loading="lazy"><span class="empty"></span><span class="empty"></span></span></div>
+</div>
+</section>
+
+<footer>出典: playaram.gg のプロフィール <a href="https://playaram.gg/en/profile/jp/Xyeyey%232025">Xyeyey#2025</a>（165試合）・<a href="https://playaram.gg/en/profile/jp/topwpv%23JP1">topwpv#JP1</a>（74試合）、抽出日 2026-12-03。アイテムは購入順ではなく試合終了時点の所持順。ルーンは出典に表示されないため含みません。アイコンは同梱のローカルファイル（Data Dragon / CommunityDragon 由来）を使用。</footer>
+</div>
+</body>
+</html>
