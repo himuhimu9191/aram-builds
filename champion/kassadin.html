@@ -13,10 +13,6 @@ a{color:#6cb2f5}
 h1{font-size:21px;margin:4px 0 6px}
 h2{font-size:16px;margin:22px 0 10px;border-left:4px solid #2f81f7;padding-left:8px}
 .sub{color:#9aa4b0;font-size:12.5px;line-height:1.6;margin-bottom:14px}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.stat{background:#151a21;border:1px solid #232b36;border-radius:10px;padding:10px 14px;min-width:120px}
-.stat .num{font-size:20px;font-weight:700}
-.stat .lbl{color:#9aa4b0;font-size:12px}
 .win{color:#4cc38a;font-weight:700}
 .lose{color:#f2555a;font-weight:700}
 .searchbar{position:sticky;top:0;background:#0e1116;padding:10px 0;z-index:5}
@@ -26,17 +22,21 @@ h2{font-size:16px;margin:22px 0 10px;border-left:4px solid #2f81f7;padding-left:
 .filters button{background:#1a212b;color:#e6e9ee;border:1px solid #2a333f;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12.5px}
 .filters button.on{background:#2f81f7;border-color:#2f81f7;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
-.card{background:#151a21;border:1px solid #232b36;border-radius:10px;padding:10px 6px 8px;text-align:center;text-decoration:none;color:#e6e9ee;display:block}
+.card{background:#151a21;border:1px solid #232b36;border-radius:10px;padding:10px 6px 8px;text-align:center;color:#e6e9ee;display:block;cursor:pointer;width:100%;font:inherit}
 .card:hover{border-color:#2f81f7}
+.card.active{border-color:#2f81f7;background:#1a2432;box-shadow:0 0 0 1px #2f81f7}
 .card img{width:64px;height:64px;border-radius:10px}
 .card .ja{font-weight:700;font-size:13px;margin-top:6px;line-height:1.3}
 .card .en{color:#9aa4b0;font-size:11px}
 .card .st{font-size:11.5px;margin-top:3px;color:#c9d1d9}
-.toprow{display:flex;gap:10px;flex-wrap:wrap}
-.topcard{display:flex;align-items:center;gap:9px;background:#151a21;border:1px solid #232b36;border-radius:10px;padding:8px 12px;text-decoration:none;color:#e6e9ee}
-.topcard img{width:40px;height:40px;border-radius:8px}
-.topcard .n{font-weight:700}
-.topcard .s{color:#9aa4b0;font-size:12px}
+.detail{background:#151a21;border:1px solid #2f81f7;border-radius:10px;margin:14px 0 4px;overflow:hidden}
+.detail .dhead{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1a212b;border-bottom:1px solid #232b36;flex-wrap:wrap}
+.detail .dhead img{width:48px;height:48px;border-radius:8px}
+.detail .dname{font-size:17px;font-weight:700}
+.detail .dstat{color:#9aa4b0;font-size:12.5px}
+.detail .dsp{flex:1}
+.detail .dbtn{background:#1a212b;color:#e6e9ee;border:1px solid #2a333f;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:12.5px;text-decoration:none}
+.detail .dbtn:hover{border-color:#2f81f7}
 .iconlist{display:flex;gap:8px;flex-wrap:wrap}
 .iconchip{display:flex;align-items:center;gap:6px;background:#151a21;border:1px solid #232b36;border-radius:999px;padding:4px 10px 4px 4px;font-size:12.5px}
 .iconchip img{width:28px;height:28px;border-radius:6px;background:#232b36}
@@ -47,7 +47,7 @@ section.champ{background:#151a21;border:1px solid #232b36;border-radius:10px;mar
 .chead .cstat{color:#9aa4b0;font-size:12.5px}
 .match{padding:8px 12px 10px;border-bottom:1px solid #1d242e;background:#151a21}
 .match:last-child{border-bottom:none}
-section.champ .match{background:transparent}
+section.champ .match,.detail .match{background:transparent}
 .mtext{color:#9aa4b0;font-size:12px;margin-bottom:5px;line-height:1.5;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .mtext .tag{color:#e6e9ee;font-weight:700}
 .mtext .kda{color:#e6e9ee;font-weight:600}
@@ -56,8 +56,26 @@ section.champ .match{background:transparent}
 .group + .group{border-left:1px solid #2a333f;padding-left:10px}
 img.ic-champ{width:28px;height:28px;border-radius:6px}
 img.ic-spell{width:22px;height:22px;border-radius:4px}
-img.ic-aug{width:36px;height:36px;border-radius:6px;background:#232b36}
-img.ic-item{width:36px;height:36px;border-radius:6px;background:#232b36}
+img.ic-aug{width:36px;height:36px;border-radius:6px;background:#232b36;display:block}
+.iconchip .aug-wrap img{width:28px;height:28px}
+.aug-wrap{display:inline-flex;padding:2px;border-radius:9px;line-height:0;cursor:help;vertical-align:middle}
+.aug-wrap:focus{outline:2px solid #2f81f7;outline-offset:1px}
+.rar-silver{background:linear-gradient(145deg,#eef1f5,#8f9aa6);box-shadow:0 0 0 1px #c6ccd4,0 0 6px rgba(198,204,212,.35)}
+.rar-gold{background:linear-gradient(145deg,#ffe9a8,#d99a26);box-shadow:0 0 0 1px #e8b64c,0 0 8px rgba(232,182,76,.5)}
+.rar-prismatic{background:linear-gradient(135deg,#ff5f6d,#ffb35c,#f9f871,#6bf178,#35a7ff,#b585ff,#ff5f6d);box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 10px rgba(181,133,255,.6)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;color:#9aa4b0;font-size:12px;margin:8px 0 10px}
+.legend .lg{display:inline-flex;align-items:center;gap:5px;color:#c9d1d9}
+.legend .sw{display:inline-block;width:14px;height:14px;border-radius:4px}
+.legend .lg-note{color:#9aa4b0}
+#tip{position:fixed;z-index:50;max-width:290px;background:#0b0e13;border:1px solid #2f81f7;border-radius:10px;padding:10px 12px;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+#tip.show{opacity:1}
+#tip .t-ja{font-weight:700;font-size:14px}
+#tip .t-en{color:#9aa4b0;font-size:11.5px;margin-left:6px}
+#tip .t-rar{font-size:11px;font-weight:700;margin-top:2px}
+#tip .t-rar.r-silver{color:#c6ccd4}
+#tip .t-rar.r-gold{color:#e8b64c}
+#tip .t-rar.r-prismatic{color:#d3a6ff}
+#tip .t-desc{font-size:12.5px;line-height:1.55;margin-top:5px;color:#e6e9ee}
 .empty{display:inline-block;width:36px;height:36px;border:1px dashed #3a4450;border-radius:6px;background:transparent}
 footer{color:#9aa4b0;font-size:12px;line-height:1.6;margin-top:18px}
 .count{color:#9aa4b0;font-size:12.5px;margin:6px 0}
@@ -69,33 +87,82 @@ footer{color:#9aa4b0;font-size:12px;line-height:1.6;margin-top:18px}
 
 <div class="sub"><a href="../index.html">← チャンピオン一覧</a> ／ <a href="../matches.html">全試合リスト</a></div>
 <section class="champ"><div class="chead"><img src="../icons/champion-kassadin.webp" alt="Kassadin"><span class="cname">カサディン</span><span class="cstat">Kassadin</span><span class="cstat">6試合 ・ <span class="win">6勝</span><span class="lose">0敗</span> ・ 勝率 100.0%</span></div>
+<div style="padding:8px 12px 0"><div class="legend">オーグメントのレアリティ: <span class="lg"><span class="sw rar-silver"></span>シルバー</span><span class="lg"><span class="sw rar-gold"></span>ゴールド</span><span class="lg"><span class="sw rar-prismatic"></span>プリズマティック</span><span class="lg-note">（アイコンにホバー／タップで説明）</span></div></div>
 <div class="match" data-search="kassadin カサディン xyeyey#2025 the boom and the bass juiced big brain muramana rod of ages archangel&#x27;s staff void staff needlessly large rod - flash mark victory" data-profile="Xyeyey#2025" data-result="Victory">
 <div class="mtext"><img class="ic-champ" src="../icons/champion-kassadin.webp" alt="Kassadin" title="Kassadin"> <span class="tag">Xyeyey#2025</span> #9 ・ <span class="win">勝利</span> ・ 22h ago ・ 11m0s ・ Lv14 ・ <span class="kda">18/7/13</span> ・ CS 31</div>
-<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><img class="ic-aug" src="../icons/augment-the-boom-and-the-bass.webp" alt="The Boom and the Bass" title="The Boom and the Bass" loading="lazy"><img class="ic-aug" src="../icons/augment-juiced.webp" alt="Juiced" title="Juiced" loading="lazy"><img class="ic-aug" src="../icons/augment-big-brain.webp" alt="Big Brain" title="Big Brain" loading="lazy"></span><span class="group"><img class="ic-item" src="../icons/item-muramana.webp" alt="Muramana" title="Muramana" loading="lazy"><img class="ic-item" src="../icons/item-rod-of-ages.webp" alt="Rod of Ages" title="Rod of Ages" loading="lazy"><img class="ic-item" src="../icons/item-archangels-staff.webp" alt="Archangel&#x27;s Staff" title="Archangel&#x27;s Staff" loading="lazy"><img class="ic-item" src="../icons/item-void-staff.webp" alt="Void Staff" title="Void Staff" loading="lazy"><img class="ic-item" src="../icons/item-needlessly-large-rod.webp" alt="Needlessly Large Rod" title="Needlessly Large Rod" loading="lazy"><span class="empty"></span></span></div>
+<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><span class="aug-wrap rar-gold" tabindex="0" data-ja="ブーム＆ベース" data-en="The Boom and the Bass" data-rarity="ゴールド" data-desc="スキル使用後、次の通常攻撃が追加ダメージを与え、自身の移動速度を一時的に増加させる。"><img class="ic-aug" src="../icons/augment-the-boom-and-the-bass.webp" alt="The Boom and the Bass" loading="lazy"></span><span class="aug-wrap rar-silver" tabindex="0" data-ja="パワーアップ" data-en="Juiced" data-rarity="シルバー" data-desc="通常攻撃時、一定量マナを消費して魔法ダメージを一定量与える。このダメージはクリティカル判定を持つ。（26.20：「マナ吸収」が削除され、ダメージのマナ反映率が7%に。遠隔チャンピオンはその80%）"><img class="ic-aug" src="../icons/augment-juiced.webp" alt="Juiced" loading="lazy"></span><span class="aug-wrap rar-gold" tabindex="0" data-ja="頭脳派" data-en="Big Brain" data-rarity="ゴールド" data-desc="魔力1ごとに、耐久値3のシールドを獲得する。自身が倒された場合、またはシールドの耐久値がなくなってから70秒経過するとリセットされる。"><img class="ic-aug" src="../icons/augment-big-brain.webp" alt="Big Brain" loading="lazy"></span></span><span class="group"><img class="ic-item" src="../icons/item-muramana.webp" alt="Muramana" title="Muramana" loading="lazy"><img class="ic-item" src="../icons/item-rod-of-ages.webp" alt="Rod of Ages" title="Rod of Ages" loading="lazy"><img class="ic-item" src="../icons/item-archangels-staff.webp" alt="Archangel&#x27;s Staff" title="Archangel&#x27;s Staff" loading="lazy"><img class="ic-item" src="../icons/item-void-staff.webp" alt="Void Staff" title="Void Staff" loading="lazy"><img class="ic-item" src="../icons/item-needlessly-large-rod.webp" alt="Needlessly Large Rod" title="Needlessly Large Rod" loading="lazy"><span class="empty"></span></span></div>
 </div>
 <div class="match" data-search="kassadin カサディン xyeyey#2025 the boom and the bass clown college ethereal weapon swift and safe muramana rod of ages archangel&#x27;s staff blasting wand amplifying tome - flash mark victory" data-profile="Xyeyey#2025" data-result="Victory">
 <div class="mtext"><img class="ic-champ" src="../icons/champion-kassadin.webp" alt="Kassadin" title="Kassadin"> <span class="tag">Xyeyey#2025</span> #57 ・ <span class="win">勝利</span> ・ 30d ago ・ 10m9s ・ Lv14 ・ <span class="kda">15/7/20</span> ・ CS 24</div>
-<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><img class="ic-aug" src="../icons/augment-the-boom-and-the-bass.webp" alt="The Boom and the Bass" title="The Boom and the Bass" loading="lazy"><img class="ic-aug" src="../icons/augment-clown-college.webp" alt="Clown College" title="Clown College" loading="lazy"><img class="ic-aug" src="../icons/augment-ethereal-weapon.webp" alt="Ethereal Weapon" title="Ethereal Weapon" loading="lazy"><img class="ic-aug" src="../icons/augment-swift-and-safe.webp" alt="Swift and Safe" title="Swift and Safe" loading="lazy"></span><span class="group"><img class="ic-item" src="../icons/item-muramana.webp" alt="Muramana" title="Muramana" loading="lazy"><img class="ic-item" src="../icons/item-rod-of-ages.webp" alt="Rod of Ages" title="Rod of Ages" loading="lazy"><img class="ic-item" src="../icons/item-archangels-staff.webp" alt="Archangel&#x27;s Staff" title="Archangel&#x27;s Staff" loading="lazy"><img class="ic-item" src="../icons/item-blasting-wand.webp" alt="Blasting Wand" title="Blasting Wand" loading="lazy"><img class="ic-item" src="../icons/item-amplifying-tome.webp" alt="Amplifying Tome" title="Amplifying Tome" loading="lazy"><span class="empty"></span></span></div>
+<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><span class="aug-wrap rar-gold" tabindex="0" data-ja="ブーム＆ベース" data-en="The Boom and the Bass" data-rarity="ゴールド" data-desc="スキル使用後、次の通常攻撃が追加ダメージを与え、自身の移動速度を一時的に増加させる。"><img class="ic-aug" src="../icons/augment-the-boom-and-the-bass.webp" alt="The Boom and the Bass" loading="lazy"></span><span class="aug-wrap rar-prismatic" tabindex="0" data-ja="ピエロ大学" data-en="Clown College" data-rarity="プリズマティック" data-desc="サモナースペル「幻惑」を獲得する。「幻惑」：瞬間移動して3秒間インビジブル状態になる。インビジブル状態中の次の通常攻撃が追加の物理ダメージを与え、背後から攻撃した場合はクリティカルになる。敵を背後から攻撃すると追加物理ダメージを与える。倒されると爆発する箱を出現させ、周囲の敵に最大体力の25%の魔法ダメージと1秒間のフィアー効果を与える。"><img class="ic-aug" src="../icons/augment-clown-college.webp" alt="Clown College" loading="lazy"></span><span class="aug-wrap rar-gold" tabindex="0" data-ja="エーテル武器" data-en="Ethereal Weapon" data-rarity="ゴールド" data-desc="スキルが(通常攻撃時効果)を付与する。対象ごとにクールダウン1秒。"><img class="ic-aug" src="../icons/augment-ethereal-weapon.webp" alt="Ethereal Weapon" loading="lazy"></span><span class="aug-wrap rar-silver" tabindex="0" data-ja="迅速に安全に" data-en="Swift and Safe" data-rarity="シルバー" data-desc="ダッシュまたはブリンク後にシールドを獲得する。"><img class="ic-aug" src="../icons/augment-swift-and-safe.webp" alt="Swift and Safe" loading="lazy"></span></span><span class="group"><img class="ic-item" src="../icons/item-muramana.webp" alt="Muramana" title="Muramana" loading="lazy"><img class="ic-item" src="../icons/item-rod-of-ages.webp" alt="Rod of Ages" title="Rod of Ages" loading="lazy"><img class="ic-item" src="../icons/item-archangels-staff.webp" alt="Archangel&#x27;s Staff" title="Archangel&#x27;s Staff" loading="lazy"><img class="ic-item" src="../icons/item-blasting-wand.webp" alt="Blasting Wand" title="Blasting Wand" loading="lazy"><img class="ic-item" src="../icons/item-amplifying-tome.webp" alt="Amplifying Tome" title="Amplifying Tome" loading="lazy"><span class="empty"></span></span></div>
 </div>
 <div class="match" data-search="kassadin カサディン xyeyey#2025 transmute: prismatic clown college mad scientist rod of ages muramana archangel&#x27;s staff void staff - - flash mark victory" data-profile="Xyeyey#2025" data-result="Victory">
 <div class="mtext"><img class="ic-champ" src="../icons/champion-kassadin.webp" alt="Kassadin" title="Kassadin"> <span class="tag">Xyeyey#2025</span> #73 ・ <span class="win">勝利</span> ・ 31d ago ・ 9m56s ・ Lv13 ・ <span class="kda">19/10/18</span> ・ CS 14</div>
-<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><img class="ic-aug" src="../icons/augment-transmute-chaos.webp" alt="Transmute: Prismatic" title="Transmute: Prismatic" loading="lazy"><img class="ic-aug" src="../icons/augment-clown-college.webp" alt="Clown College" title="Clown College" loading="lazy"><img class="ic-aug" src="../icons/augment-mad-scientist.webp" alt="Mad Scientist" title="Mad Scientist" loading="lazy"></span><span class="group"><img class="ic-item" src="../icons/item-rod-of-ages.webp" alt="Rod of Ages" title="Rod of Ages" loading="lazy"><img class="ic-item" src="../icons/item-muramana.webp" alt="Muramana" title="Muramana" loading="lazy"><img class="ic-item" src="../icons/item-archangels-staff.webp" alt="Archangel&#x27;s Staff" title="Archangel&#x27;s Staff" loading="lazy"><img class="ic-item" src="../icons/item-void-staff.webp" alt="Void Staff" title="Void Staff" loading="lazy"><span class="empty"></span><span class="empty"></span></span></div>
+<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><span class="aug-wrap rar-gold" tabindex="0" data-ja="変質: プリズム" data-en="Transmute: Prismatic" data-rarity="ゴールド" data-desc="ランダムなプリズムオーグメントを1個獲得する。"><img class="ic-aug" src="../icons/augment-transmute-chaos.webp" alt="Transmute: Prismatic" loading="lazy"></span><span class="aug-wrap rar-prismatic" tabindex="0" data-ja="ピエロ大学" data-en="Clown College" data-rarity="プリズマティック" data-desc="サモナースペル「幻惑」を獲得する。「幻惑」：瞬間移動して3秒間インビジブル状態になる。インビジブル状態中の次の通常攻撃が追加の物理ダメージを与え、背後から攻撃した場合はクリティカルになる。敵を背後から攻撃すると追加物理ダメージを与える。倒されると爆発する箱を出現させ、周囲の敵に最大体力の25%の魔法ダメージと1秒間のフィアー効果を与える。"><img class="ic-aug" src="../icons/augment-clown-college.webp" alt="Clown College" loading="lazy"></span><span class="aug-wrap rar-prismatic" tabindex="0" data-ja="狂気の化学者" data-en="Mad Scientist" data-rarity="プリズマティック" data-desc="復活するたびに、自身が巨大化(アダプティブフォースと体力が増加)または小型化(スキルヘイストと移動速度が増加)する。"><img class="ic-aug" src="../icons/augment-mad-scientist.webp" alt="Mad Scientist" loading="lazy"></span></span><span class="group"><img class="ic-item" src="../icons/item-rod-of-ages.webp" alt="Rod of Ages" title="Rod of Ages" loading="lazy"><img class="ic-item" src="../icons/item-muramana.webp" alt="Muramana" title="Muramana" loading="lazy"><img class="ic-item" src="../icons/item-archangels-staff.webp" alt="Archangel&#x27;s Staff" title="Archangel&#x27;s Staff" loading="lazy"><img class="ic-item" src="../icons/item-void-staff.webp" alt="Void Staff" title="Void Staff" loading="lazy"><span class="empty"></span><span class="empty"></span></span></div>
 </div>
 <div class="match" data-search="kassadin カサディン xyeyey#2025 from beginning to end mind to matter take&#x27;em down down down big brain muramana rod of ages seraph&#x27;s embrace void staff winter&#x27;s approach rabadon&#x27;s deathcap flash mark victory" data-profile="Xyeyey#2025" data-result="Victory">
 <div class="mtext"><img class="ic-champ" src="../icons/champion-kassadin.webp" alt="Kassadin" title="Kassadin"> <span class="tag">Xyeyey#2025</span> #107 ・ <span class="win">勝利</span> ・ 38d ago ・ 15m3s ・ Lv18 ・ <span class="kda">34/9/14</span> ・ CS 41</div>
-<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><img class="ic-aug" src="../icons/augment-from-beginning-to-end.webp" alt="From Beginning To End" title="From Beginning To End" loading="lazy"><img class="ic-aug" src="../icons/augment-mind-to-matter.webp" alt="Mind to Matter" title="Mind to Matter" loading="lazy"><img class="ic-aug" src="../icons/augment-takeem-down-down-down.webp" alt="Take&#x27;em Down Down Down" title="Take&#x27;em Down Down Down" loading="lazy"><img class="ic-aug" src="../icons/augment-big-brain.webp" alt="Big Brain" title="Big Brain" loading="lazy"></span><span class="group"><img class="ic-item" src="../icons/item-muramana.webp" alt="Muramana" title="Muramana" loading="lazy"><img class="ic-item" src="../icons/item-rod-of-ages.webp" alt="Rod of Ages" title="Rod of Ages" loading="lazy"><img class="ic-item" src="../icons/item-seraphs-embrace.webp" alt="Seraph&#x27;s Embrace" title="Seraph&#x27;s Embrace" loading="lazy"><img class="ic-item" src="../icons/item-void-staff.webp" alt="Void Staff" title="Void Staff" loading="lazy"><img class="ic-item" src="../icons/item-winters-approach.webp" alt="Winter&#x27;s Approach" title="Winter&#x27;s Approach" loading="lazy"><img class="ic-item" src="../icons/item-rabadons-deathcap.webp" alt="Rabadon&#x27;s Deathcap" title="Rabadon&#x27;s Deathcap" loading="lazy"></span></div>
+<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><span class="aug-wrap rar-gold" tabindex="0" data-ja="徹頭徹尾" data-en="From Beginning To End" data-rarity="ゴールド" data-desc="キーストーンルーンの「ファーストストライク」と「魂の収穫」を獲得する。"><img class="ic-aug" src="../icons/augment-from-beginning-to-end.webp" alt="From Beginning To End" loading="lazy"></span><span class="aug-wrap rar-silver" tabindex="0" data-ja="精神の体現" data-en="Mind to Matter" data-rarity="シルバー" data-desc="マナの半分にあたる最大体力を獲得する。"><img class="ic-aug" src="../icons/augment-mind-to-matter.webp" alt="Mind to Matter" loading="lazy"></span><span class="aug-wrap rar-gold" tabindex="0" data-ja="敵まっしぐら" data-en="Take&#x27;em Down Down Down" data-rarity="ゴールド" data-desc="敵チャンピオンに通常攻撃とスキルで5回ダメージを与えると、体力が大きく回復して追加ダメージを与える。"><img class="ic-aug" src="../icons/augment-takeem-down-down-down.webp" alt="Take&#x27;em Down Down Down" loading="lazy"></span><span class="aug-wrap rar-gold" tabindex="0" data-ja="頭脳派" data-en="Big Brain" data-rarity="ゴールド" data-desc="魔力1ごとに、耐久値3のシールドを獲得する。自身が倒された場合、またはシールドの耐久値がなくなってから70秒経過するとリセットされる。"><img class="ic-aug" src="../icons/augment-big-brain.webp" alt="Big Brain" loading="lazy"></span></span><span class="group"><img class="ic-item" src="../icons/item-muramana.webp" alt="Muramana" title="Muramana" loading="lazy"><img class="ic-item" src="../icons/item-rod-of-ages.webp" alt="Rod of Ages" title="Rod of Ages" loading="lazy"><img class="ic-item" src="../icons/item-seraphs-embrace.webp" alt="Seraph&#x27;s Embrace" title="Seraph&#x27;s Embrace" loading="lazy"><img class="ic-item" src="../icons/item-void-staff.webp" alt="Void Staff" title="Void Staff" loading="lazy"><img class="ic-item" src="../icons/item-winters-approach.webp" alt="Winter&#x27;s Approach" title="Winter&#x27;s Approach" loading="lazy"><img class="ic-item" src="../icons/item-rabadons-deathcap.webp" alt="Rabadon&#x27;s Deathcap" title="Rabadon&#x27;s Deathcap" loading="lazy"></span></div>
 </div>
 <div class="match" data-search="kassadin カサディン xyeyey#2025 clown college infinite recursion adapt muramana rod of ages archangel&#x27;s staff blasting wand blighting jewel - flash mark victory" data-profile="Xyeyey#2025" data-result="Victory">
 <div class="mtext"><img class="ic-champ" src="../icons/champion-kassadin.webp" alt="Kassadin" title="Kassadin"> <span class="tag">Xyeyey#2025</span> #119 ・ <span class="win">勝利</span> ・ 40d ago ・ 8m59s ・ Lv12 ・ <span class="kda">18/10/15</span> ・ CS 8</div>
-<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><img class="ic-aug" src="../icons/augment-clown-college.webp" alt="Clown College" title="Clown College" loading="lazy"><img class="ic-aug" src="../icons/augment-infinite-recursion.webp" alt="Infinite Recursion" title="Infinite Recursion" loading="lazy"><img class="ic-aug" src="../icons/augment-escapade.webp" alt="ADAPt" title="ADAPt" loading="lazy"></span><span class="group"><img class="ic-item" src="../icons/item-muramana.webp" alt="Muramana" title="Muramana" loading="lazy"><img class="ic-item" src="../icons/item-rod-of-ages.webp" alt="Rod of Ages" title="Rod of Ages" loading="lazy"><img class="ic-item" src="../icons/item-archangels-staff.webp" alt="Archangel&#x27;s Staff" title="Archangel&#x27;s Staff" loading="lazy"><img class="ic-item" src="../icons/item-blasting-wand.webp" alt="Blasting Wand" title="Blasting Wand" loading="lazy"><img class="ic-item" src="../icons/item-blighting-jewel.webp" alt="Blighting Jewel" title="Blighting Jewel" loading="lazy"><span class="empty"></span></span></div>
+<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><span class="aug-wrap rar-prismatic" tabindex="0" data-ja="ピエロ大学" data-en="Clown College" data-rarity="プリズマティック" data-desc="サモナースペル「幻惑」を獲得する。「幻惑」：瞬間移動して3秒間インビジブル状態になる。インビジブル状態中の次の通常攻撃が追加の物理ダメージを与え、背後から攻撃した場合はクリティカルになる。敵を背後から攻撃すると追加物理ダメージを与える。倒されると爆発する箱を出現させ、周囲の敵に最大体力の25%の魔法ダメージと1秒間のフィアー効果を与える。"><img class="ic-aug" src="../icons/augment-clown-college.webp" alt="Clown College" loading="lazy"></span><span class="aug-wrap rar-prismatic" tabindex="0" data-ja="無限再帰" data-en="Infinite Recursion" data-rarity="プリズマティック" data-desc="スキルヘイストが60増加する。さらに、キルまたはアシストごとに、スキルヘイストが3増加する。"><img class="ic-aug" src="../icons/augment-infinite-recursion.webp" alt="Infinite Recursion" loading="lazy"></span><span class="aug-wrap rar-silver" tabindex="0" data-ja="変力装置" data-en="ADAPt" data-rarity="シルバー" data-desc="増加攻撃力を魔力に変換する。魔力が15%増加する。"><img class="ic-aug" src="../icons/augment-escapade.webp" alt="ADAPt" loading="lazy"></span></span><span class="group"><img class="ic-item" src="../icons/item-muramana.webp" alt="Muramana" title="Muramana" loading="lazy"><img class="ic-item" src="../icons/item-rod-of-ages.webp" alt="Rod of Ages" title="Rod of Ages" loading="lazy"><img class="ic-item" src="../icons/item-archangels-staff.webp" alt="Archangel&#x27;s Staff" title="Archangel&#x27;s Staff" loading="lazy"><img class="ic-item" src="../icons/item-blasting-wand.webp" alt="Blasting Wand" title="Blasting Wand" loading="lazy"><img class="ic-item" src="../icons/item-blighting-jewel.webp" alt="Blighting Jewel" title="Blighting Jewel" loading="lazy"><span class="empty"></span></span></div>
 </div>
 <div class="match" data-search="kassadin カサディン topwpv#jp1 urf&#x27;s champion it&#x27;s killing time outlaw&#x27;s grit mind to matter muramana rod of ages archangel&#x27;s staff golden spatula blighting jewel blasting wand flash mark victory" data-profile="topwpv#JP1" data-result="Victory">
 <div class="mtext"><img class="ic-champ" src="../icons/champion-kassadin.webp" alt="Kassadin" title="Kassadin"> <span class="tag">topwpv#JP1</span> #26 ・ <span class="win">勝利</span> ・ 51d ago ・ 12m21s ・ Lv16 ・ <span class="kda">11/5/28</span> ・ CS 25</div>
-<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><img class="ic-aug" src="../icons/augment-wooglets-witchcap.webp" alt="Urf&#x27;s Champion" title="Urf&#x27;s Champion" loading="lazy"><img class="ic-aug" src="../icons/augment-its-killing-time.webp" alt="It&#x27;s Killing Time" title="It&#x27;s Killing Time" loading="lazy"><img class="ic-aug" src="../icons/augment-outlaws-grit.webp" alt="Outlaw&#x27;s Grit" title="Outlaw&#x27;s Grit" loading="lazy"><img class="ic-aug" src="../icons/augment-mind-to-matter.webp" alt="Mind to Matter" title="Mind to Matter" loading="lazy"></span><span class="group"><img class="ic-item" src="../icons/item-muramana.webp" alt="Muramana" title="Muramana" loading="lazy"><img class="ic-item" src="../icons/item-rod-of-ages.webp" alt="Rod of Ages" title="Rod of Ages" loading="lazy"><img class="ic-item" src="../icons/item-archangels-staff.webp" alt="Archangel&#x27;s Staff" title="Archangel&#x27;s Staff" loading="lazy"><img class="ic-item" src="../icons/item-golden-spatula.webp" alt="Golden Spatula" title="Golden Spatula" loading="lazy"><img class="ic-item" src="../icons/item-blighting-jewel.webp" alt="Blighting Jewel" title="Blighting Jewel" loading="lazy"><img class="ic-item" src="../icons/item-blasting-wand.webp" alt="Blasting Wand" title="Blasting Wand" loading="lazy"></span></div>
+<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><span class="aug-wrap rar-prismatic" tabindex="0" data-ja="アーフのチャンピオン" data-en="Urf&#x27;s Champion" data-rarity="プリズマティック" data-desc="クエスト: キルまたはアシストを一定回数回獲得する。報酬: 「金のへら」を獲得する。"><img class="ic-aug" src="../icons/augment-wooglets-witchcap.webp" alt="Urf&#x27;s Champion" loading="lazy"></span><span class="aug-wrap rar-gold" tabindex="0" data-ja="殺戮の時" data-en="It&#x27;s Killing Time" data-rarity="ゴールド" data-desc="アルティメットスキル発動後、すべての敵にマークを付与し、マークした敵に与えたダメージを蓄える。アルティメットスキル終了時、蓄えたダメージを解き放つ。"><img class="ic-aug" src="../icons/augment-its-killing-time.webp" alt="It&#x27;s Killing Time" loading="lazy"></span><span class="aug-wrap rar-gold" tabindex="0" data-ja="無法者の気概" data-en="Outlaw&#x27;s Grit" data-rarity="ゴールド" data-desc="ダッシュ、ブリンク、またはテレポートを行うと、物理防御が12と魔法防御が増加する。この効果は最大5回スタックする。"><img class="ic-aug" src="../icons/augment-outlaws-grit.webp" alt="Outlaw&#x27;s Grit" loading="lazy"></span><span class="aug-wrap rar-silver" tabindex="0" data-ja="精神の体現" data-en="Mind to Matter" data-rarity="シルバー" data-desc="マナの半分にあたる最大体力を獲得する。"><img class="ic-aug" src="../icons/augment-mind-to-matter.webp" alt="Mind to Matter" loading="lazy"></span></span><span class="group"><img class="ic-item" src="../icons/item-muramana.webp" alt="Muramana" title="Muramana" loading="lazy"><img class="ic-item" src="../icons/item-rod-of-ages.webp" alt="Rod of Ages" title="Rod of Ages" loading="lazy"><img class="ic-item" src="../icons/item-archangels-staff.webp" alt="Archangel&#x27;s Staff" title="Archangel&#x27;s Staff" loading="lazy"><img class="ic-item" src="../icons/item-golden-spatula.webp" alt="Golden Spatula" title="Golden Spatula" loading="lazy"><img class="ic-item" src="../icons/item-blighting-jewel.webp" alt="Blighting Jewel" title="Blighting Jewel" loading="lazy"><img class="ic-item" src="../icons/item-blasting-wand.webp" alt="Blasting Wand" title="Blasting Wand" loading="lazy"></span></div>
 </div>
 </section>
 
-<footer>出典: playaram.gg のプロフィール <a href="https://playaram.gg/en/profile/jp/Xyeyey%232025">Xyeyey#2025</a>（165試合）・<a href="https://playaram.gg/en/profile/jp/topwpv%23JP1">topwpv#JP1</a>（74試合）、抽出日 2026-12-03。アイテムは購入順ではなく試合終了時点の所持順。ルーンは出典に表示されないため含みません。アイコンは同梱のローカルファイル（Data Dragon / CommunityDragon 由来）を使用。</footer>
+<div id="tip" role="tooltip"></div>
+<script>
+(function () {
+  var tip = document.getElementById('tip');
+  var cur = null;
+  function fill(el) {
+    var rar = el.dataset.rarity || '';
+    var rarCls = rar === 'シルバー' ? 'r-silver' : (rar === 'ゴールド' ? 'r-gold' : (rar === 'プリズマティック' ? 'r-prismatic' : ''));
+    tip.innerHTML = '';
+    var head = document.createElement('div');
+    var ja = document.createElement('span'); ja.className = 't-ja'; ja.textContent = el.dataset.ja || el.dataset.en || '';
+    var en = document.createElement('span'); en.className = 't-en'; en.textContent = el.dataset.en || '';
+    head.appendChild(ja); head.appendChild(en); tip.appendChild(head);
+    if (rar) { var r = document.createElement('div'); r.className = 't-rar ' + rarCls; r.textContent = rar; tip.appendChild(r); }
+    if (el.dataset.desc) { var d = document.createElement('div'); d.className = 't-desc'; d.textContent = el.dataset.desc; tip.appendChild(d); }
+  }
+  function place(x, y) {
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var nx = Math.min(x + 14, window.innerWidth - w - 8);
+    var ny = y + 16;
+    if (ny + h > window.innerHeight - 8) ny = y - h - 10;
+    tip.style.left = Math.max(4, nx) + 'px';
+    tip.style.top = Math.max(4, ny) + 'px';
+  }
+  function show(el, x, y) { cur = el; fill(el); tip.classList.add('show'); place(x, y); }
+  function hide() { cur = null; tip.classList.remove('show'); }
+  document.addEventListener('mouseover', function (e) {
+    var el = e.target.closest ? e.target.closest('.aug-wrap') : null;
+    if (el) show(el, e.clientX, e.clientY);
+  });
+  document.addEventListener('mousemove', function (e) { if (cur) place(e.clientX, e.clientY); });
+  document.addEventListener('mouseout', function (e) {
+    if (cur && !cur.contains(e.relatedTarget)) hide();
+  });
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('.aug-wrap') : null;
+    if (el) { var r = el.getBoundingClientRect(); show(el, r.left + r.width / 2, r.bottom); }
+    else hide();
+  });
+  document.addEventListener('focusin', function (e) {
+    var el = e.target.closest ? e.target.closest('.aug-wrap') : null;
+    if (el) { var r = el.getBoundingClientRect(); show(el, r.left, r.bottom); }
+  });
+  document.addEventListener('focusout', hide);
+  window.addEventListener('scroll', hide, { passive: true });
+})();
+</script>
+
+<footer>出典: playaram.gg のプロフィール <a href="https://playaram.gg/en/profile/jp/Xyeyey%232025">Xyeyey#2025</a>（165試合）・<a href="https://playaram.gg/en/profile/jp/topwpv%23JP1">topwpv#JP1</a>（74試合）、抽出日 2026-12-03。アイテムは購入順ではなく試合終了時点の所持順。ルーンは出典に表示されないため含みません。アイコンは同梱のローカルファイル（Data Dragon / CommunityDragon 由来）を使用。オーグメントのレアリティ・名称・説明は CommunityDragon（ゲームデータ）と lol-champ.com の日本語データを照合して付与。</footer>
 </div>
 </body>
 </html>

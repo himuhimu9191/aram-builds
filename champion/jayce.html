@@ -13,10 +13,6 @@ a{color:#6cb2f5}
 h1{font-size:21px;margin:4px 0 6px}
 h2{font-size:16px;margin:22px 0 10px;border-left:4px solid #2f81f7;padding-left:8px}
 .sub{color:#9aa4b0;font-size:12.5px;line-height:1.6;margin-bottom:14px}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.stat{background:#151a21;border:1px solid #232b36;border-radius:10px;padding:10px 14px;min-width:120px}
-.stat .num{font-size:20px;font-weight:700}
-.stat .lbl{color:#9aa4b0;font-size:12px}
 .win{color:#4cc38a;font-weight:700}
 .lose{color:#f2555a;font-weight:700}
 .searchbar{position:sticky;top:0;background:#0e1116;padding:10px 0;z-index:5}
@@ -26,17 +22,21 @@ h2{font-size:16px;margin:22px 0 10px;border-left:4px solid #2f81f7;padding-left:
 .filters button{background:#1a212b;color:#e6e9ee;border:1px solid #2a333f;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12.5px}
 .filters button.on{background:#2f81f7;border-color:#2f81f7;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
-.card{background:#151a21;border:1px solid #232b36;border-radius:10px;padding:10px 6px 8px;text-align:center;text-decoration:none;color:#e6e9ee;display:block}
+.card{background:#151a21;border:1px solid #232b36;border-radius:10px;padding:10px 6px 8px;text-align:center;color:#e6e9ee;display:block;cursor:pointer;width:100%;font:inherit}
 .card:hover{border-color:#2f81f7}
+.card.active{border-color:#2f81f7;background:#1a2432;box-shadow:0 0 0 1px #2f81f7}
 .card img{width:64px;height:64px;border-radius:10px}
 .card .ja{font-weight:700;font-size:13px;margin-top:6px;line-height:1.3}
 .card .en{color:#9aa4b0;font-size:11px}
 .card .st{font-size:11.5px;margin-top:3px;color:#c9d1d9}
-.toprow{display:flex;gap:10px;flex-wrap:wrap}
-.topcard{display:flex;align-items:center;gap:9px;background:#151a21;border:1px solid #232b36;border-radius:10px;padding:8px 12px;text-decoration:none;color:#e6e9ee}
-.topcard img{width:40px;height:40px;border-radius:8px}
-.topcard .n{font-weight:700}
-.topcard .s{color:#9aa4b0;font-size:12px}
+.detail{background:#151a21;border:1px solid #2f81f7;border-radius:10px;margin:14px 0 4px;overflow:hidden}
+.detail .dhead{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1a212b;border-bottom:1px solid #232b36;flex-wrap:wrap}
+.detail .dhead img{width:48px;height:48px;border-radius:8px}
+.detail .dname{font-size:17px;font-weight:700}
+.detail .dstat{color:#9aa4b0;font-size:12.5px}
+.detail .dsp{flex:1}
+.detail .dbtn{background:#1a212b;color:#e6e9ee;border:1px solid #2a333f;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:12.5px;text-decoration:none}
+.detail .dbtn:hover{border-color:#2f81f7}
 .iconlist{display:flex;gap:8px;flex-wrap:wrap}
 .iconchip{display:flex;align-items:center;gap:6px;background:#151a21;border:1px solid #232b36;border-radius:999px;padding:4px 10px 4px 4px;font-size:12.5px}
 .iconchip img{width:28px;height:28px;border-radius:6px;background:#232b36}
@@ -47,7 +47,7 @@ section.champ{background:#151a21;border:1px solid #232b36;border-radius:10px;mar
 .chead .cstat{color:#9aa4b0;font-size:12.5px}
 .match{padding:8px 12px 10px;border-bottom:1px solid #1d242e;background:#151a21}
 .match:last-child{border-bottom:none}
-section.champ .match{background:transparent}
+section.champ .match,.detail .match{background:transparent}
 .mtext{color:#9aa4b0;font-size:12px;margin-bottom:5px;line-height:1.5;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .mtext .tag{color:#e6e9ee;font-weight:700}
 .mtext .kda{color:#e6e9ee;font-weight:600}
@@ -56,8 +56,26 @@ section.champ .match{background:transparent}
 .group + .group{border-left:1px solid #2a333f;padding-left:10px}
 img.ic-champ{width:28px;height:28px;border-radius:6px}
 img.ic-spell{width:22px;height:22px;border-radius:4px}
-img.ic-aug{width:36px;height:36px;border-radius:6px;background:#232b36}
-img.ic-item{width:36px;height:36px;border-radius:6px;background:#232b36}
+img.ic-aug{width:36px;height:36px;border-radius:6px;background:#232b36;display:block}
+.iconchip .aug-wrap img{width:28px;height:28px}
+.aug-wrap{display:inline-flex;padding:2px;border-radius:9px;line-height:0;cursor:help;vertical-align:middle}
+.aug-wrap:focus{outline:2px solid #2f81f7;outline-offset:1px}
+.rar-silver{background:linear-gradient(145deg,#eef1f5,#8f9aa6);box-shadow:0 0 0 1px #c6ccd4,0 0 6px rgba(198,204,212,.35)}
+.rar-gold{background:linear-gradient(145deg,#ffe9a8,#d99a26);box-shadow:0 0 0 1px #e8b64c,0 0 8px rgba(232,182,76,.5)}
+.rar-prismatic{background:linear-gradient(135deg,#ff5f6d,#ffb35c,#f9f871,#6bf178,#35a7ff,#b585ff,#ff5f6d);box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 10px rgba(181,133,255,.6)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;color:#9aa4b0;font-size:12px;margin:8px 0 10px}
+.legend .lg{display:inline-flex;align-items:center;gap:5px;color:#c9d1d9}
+.legend .sw{display:inline-block;width:14px;height:14px;border-radius:4px}
+.legend .lg-note{color:#9aa4b0}
+#tip{position:fixed;z-index:50;max-width:290px;background:#0b0e13;border:1px solid #2f81f7;border-radius:10px;padding:10px 12px;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+#tip.show{opacity:1}
+#tip .t-ja{font-weight:700;font-size:14px}
+#tip .t-en{color:#9aa4b0;font-size:11.5px;margin-left:6px}
+#tip .t-rar{font-size:11px;font-weight:700;margin-top:2px}
+#tip .t-rar.r-silver{color:#c6ccd4}
+#tip .t-rar.r-gold{color:#e8b64c}
+#tip .t-rar.r-prismatic{color:#d3a6ff}
+#tip .t-desc{font-size:12.5px;line-height:1.55;margin-top:5px;color:#e6e9ee}
 .empty{display:inline-block;width:36px;height:36px;border:1px dashed #3a4450;border-radius:6px;background:transparent}
 footer{color:#9aa4b0;font-size:12px;line-height:1.6;margin-top:18px}
 .count{color:#9aa4b0;font-size:12.5px;margin:6px 0}
@@ -69,13 +87,62 @@ footer{color:#9aa4b0;font-size:12px;line-height:1.6;margin-top:18px}
 
 <div class="sub"><a href="../index.html">← チャンピオン一覧</a> ／ <a href="../matches.html">全試合リスト</a></div>
 <section class="champ"><div class="chead"><img src="../icons/champion-jayce.webp" alt="Jayce"><span class="cname">ジェイス</span><span class="cstat">Jayce</span><span class="cstat">1試合 ・ <span class="win">1勝</span><span class="lose">0敗</span> ・ 勝率 100.0%</span></div>
+<div style="padding:8px 12px 0"><div class="legend">オーグメントのレアリティ: <span class="lg"><span class="sw rar-silver"></span>シルバー</span><span class="lg"><span class="sw rar-gold"></span>ゴールド</span><span class="lg"><span class="sw rar-prismatic"></span>プリズマティック</span><span class="lg-note">（アイコンにホバー／タップで説明）</span></div></div>
 <div class="match" data-search="jayce ジェイス xyeyey#2025 salvation purist - caster blunt force mind to matter guardian&#x27;s blade the collector tear of the goddess voltaic cyclosword boots - flash mark victory" data-profile="Xyeyey#2025" data-result="Victory">
 <div class="mtext"><img class="ic-champ" src="../icons/champion-jayce.webp" alt="Jayce" title="Jayce"> <span class="tag">Xyeyey#2025</span> #15 ・ <span class="win">勝利</span> ・ 1d ago ・ 9m6s ・ Lv12 ・ <span class="kda">9/6/24</span> ・ CS 23</div>
-<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><img class="ic-aug" src="../icons/augment-salvation.webp" alt="Salvation" title="Salvation" loading="lazy"><img class="ic-aug" src="../icons/augment-purist-caster.webp" alt="Purist - Caster" title="Purist - Caster" loading="lazy"><img class="ic-aug" src="../icons/augment-blunt-force.webp" alt="Blunt Force" title="Blunt Force" loading="lazy"><img class="ic-aug" src="../icons/augment-mind-to-matter.webp" alt="Mind to Matter" title="Mind to Matter" loading="lazy"></span><span class="group"><img class="ic-item" src="../icons/item-guardians-blade.webp" alt="Guardian&#x27;s Blade" title="Guardian&#x27;s Blade" loading="lazy"><img class="ic-item" src="../icons/item-the-collector.webp" alt="The Collector" title="The Collector" loading="lazy"><img class="ic-item" src="../icons/item-tear-of-the-goddess.webp" alt="Tear of the Goddess" title="Tear of the Goddess" loading="lazy"><img class="ic-item" src="../icons/item-voltaic-cyclosword.webp" alt="Voltaic Cyclosword" title="Voltaic Cyclosword" loading="lazy"><img class="ic-item" src="../icons/item-boots.webp" alt="Boots" title="Boots" loading="lazy"><span class="empty"></span></span></div>
+<div class="icons"><span class="group"><img class="ic-spell" src="../icons/spell-flash.webp" alt="Flash" title="Flash" loading="lazy"><img class="ic-spell" src="../icons/spell-mark.webp" alt="Mark" title="Mark" loading="lazy"></span><span class="group"><span class="aug-wrap rar-gold" tabindex="0" data-ja="救済の足音" data-en="Salvation" data-rarity="ゴールド" data-desc="体力が低下すると敵をノックバックさせ、味方を回復する。"><img class="ic-aug" src="../icons/augment-salvation.webp" alt="Salvation" loading="lazy"></span><span class="aug-wrap rar-silver" tabindex="0" data-ja="純粋なるキャスター" data-en="Purist - Caster" data-rarity="シルバー" data-desc="クールダウン短縮を獲得し、攻撃速度が全てスキルヘイストに変換される。"><img class="ic-aug" src="../icons/augment-purist-caster.webp" alt="Purist - Caster" loading="lazy"></span><span class="aug-wrap rar-silver" tabindex="0" data-ja="無骨なる力" data-en="Blunt Force" data-rarity="シルバー" data-desc="攻撃力が20%増加する。"><img class="ic-aug" src="../icons/augment-blunt-force.webp" alt="Blunt Force" loading="lazy"></span><span class="aug-wrap rar-silver" tabindex="0" data-ja="精神の体現" data-en="Mind to Matter" data-rarity="シルバー" data-desc="マナの半分にあたる最大体力を獲得する。"><img class="ic-aug" src="../icons/augment-mind-to-matter.webp" alt="Mind to Matter" loading="lazy"></span></span><span class="group"><img class="ic-item" src="../icons/item-guardians-blade.webp" alt="Guardian&#x27;s Blade" title="Guardian&#x27;s Blade" loading="lazy"><img class="ic-item" src="../icons/item-the-collector.webp" alt="The Collector" title="The Collector" loading="lazy"><img class="ic-item" src="../icons/item-tear-of-the-goddess.webp" alt="Tear of the Goddess" title="Tear of the Goddess" loading="lazy"><img class="ic-item" src="../icons/item-voltaic-cyclosword.webp" alt="Voltaic Cyclosword" title="Voltaic Cyclosword" loading="lazy"><img class="ic-item" src="../icons/item-boots.webp" alt="Boots" title="Boots" loading="lazy"><span class="empty"></span></span></div>
 </div>
 </section>
 
-<footer>出典: playaram.gg のプロフィール <a href="https://playaram.gg/en/profile/jp/Xyeyey%232025">Xyeyey#2025</a>（165試合）・<a href="https://playaram.gg/en/profile/jp/topwpv%23JP1">topwpv#JP1</a>（74試合）、抽出日 2026-12-03。アイテムは購入順ではなく試合終了時点の所持順。ルーンは出典に表示されないため含みません。アイコンは同梱のローカルファイル（Data Dragon / CommunityDragon 由来）を使用。</footer>
+<div id="tip" role="tooltip"></div>
+<script>
+(function () {
+  var tip = document.getElementById('tip');
+  var cur = null;
+  function fill(el) {
+    var rar = el.dataset.rarity || '';
+    var rarCls = rar === 'シルバー' ? 'r-silver' : (rar === 'ゴールド' ? 'r-gold' : (rar === 'プリズマティック' ? 'r-prismatic' : ''));
+    tip.innerHTML = '';
+    var head = document.createElement('div');
+    var ja = document.createElement('span'); ja.className = 't-ja'; ja.textContent = el.dataset.ja || el.dataset.en || '';
+    var en = document.createElement('span'); en.className = 't-en'; en.textContent = el.dataset.en || '';
+    head.appendChild(ja); head.appendChild(en); tip.appendChild(head);
+    if (rar) { var r = document.createElement('div'); r.className = 't-rar ' + rarCls; r.textContent = rar; tip.appendChild(r); }
+    if (el.dataset.desc) { var d = document.createElement('div'); d.className = 't-desc'; d.textContent = el.dataset.desc; tip.appendChild(d); }
+  }
+  function place(x, y) {
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var nx = Math.min(x + 14, window.innerWidth - w - 8);
+    var ny = y + 16;
+    if (ny + h > window.innerHeight - 8) ny = y - h - 10;
+    tip.style.left = Math.max(4, nx) + 'px';
+    tip.style.top = Math.max(4, ny) + 'px';
+  }
+  function show(el, x, y) { cur = el; fill(el); tip.classList.add('show'); place(x, y); }
+  function hide() { cur = null; tip.classList.remove('show'); }
+  document.addEventListener('mouseover', function (e) {
+    var el = e.target.closest ? e.target.closest('.aug-wrap') : null;
+    if (el) show(el, e.clientX, e.clientY);
+  });
+  document.addEventListener('mousemove', function (e) { if (cur) place(e.clientX, e.clientY); });
+  document.addEventListener('mouseout', function (e) {
+    if (cur && !cur.contains(e.relatedTarget)) hide();
+  });
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('.aug-wrap') : null;
+    if (el) { var r = el.getBoundingClientRect(); show(el, r.left + r.width / 2, r.bottom); }
+    else hide();
+  });
+  document.addEventListener('focusin', function (e) {
+    var el = e.target.closest ? e.target.closest('.aug-wrap') : null;
+    if (el) { var r = el.getBoundingClientRect(); show(el, r.left, r.bottom); }
+  });
+  document.addEventListener('focusout', hide);
+  window.addEventListener('scroll', hide, { passive: true });
+})();
+</script>
+
+<footer>出典: playaram.gg のプロフィール <a href="https://playaram.gg/en/profile/jp/Xyeyey%232025">Xyeyey#2025</a>（165試合）・<a href="https://playaram.gg/en/profile/jp/topwpv%23JP1">topwpv#JP1</a>（74試合）、抽出日 2026-12-03。アイテムは購入順ではなく試合終了時点の所持順。ルーンは出典に表示されないため含みません。アイコンは同梱のローカルファイル（Data Dragon / CommunityDragon 由来）を使用。オーグメントのレアリティ・名称・説明は CommunityDragon（ゲームデータ）と lol-champ.com の日本語データを照合して付与。</footer>
 </div>
 </body>
 </html>
